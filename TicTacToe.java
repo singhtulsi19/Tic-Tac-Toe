@@ -18,7 +18,8 @@ public class TicTacToe {
     /**
      * Entry point of the program. It initializes the board, prints
      * the empty grid, performs the toss, displays the result,
-     * and reads a slot value from the user.
+     * reads a slot value from the user, and converts that slot into
+     * board row and column indices.
      */
     public static void main(String[] args) {
         initializeBoard();
@@ -27,6 +28,8 @@ public class TicTacToe {
         displayTossResult();
         int slot = getUserSlot();
         System.out.println("Slot entered: " + slot);
+        System.out.println("Row: " + getRowFromSlot(slot));
+        System.out.println("Column: " + getColFromSlot(slot));
     }
 
     /**
@@ -99,5 +102,23 @@ public class TicTacToe {
     static int getUserSlot() {
         System.out.print("Enter a slot number (1-9): ");
         return scanner.nextInt();
+    }
+
+    /**
+     * Converts slot number into row index using zero-based indexing.
+     * Input: Slot number (1-9)
+     * Output: Row index (0-2)
+     */
+    static int getRowFromSlot(int slot) {
+        return (slot - 1) / 3;
+    }
+
+    /**
+     * Converts slot number into column index using modulo operation.
+     * Input: Slot number (1-9)
+     * Output: Column index (0-2)
+     */
+    static int getColFromSlot(int slot) {
+        return (slot - 1) % 3;
     }
 }
