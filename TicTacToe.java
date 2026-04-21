@@ -1,20 +1,27 @@
+import java.util.Random;
+
 /**
  * TicTacToe
- * UC1 initializes and displays an empty Tic-Tac-Toe board in a proper
- * grid format. This use case introduces 2D arrays, nested loops,
- * and formatted console output.
+ * UC2 initializes and displays an empty Tic-Tac-Toe board, then performs
+ * a random toss to decide who starts and assigns symbols (X and O).
  */
 public class TicTacToe {
 
     static char[][] board = new char[3][3];
+    static boolean isHumanTurn;
+    static char humanSymbol;
+    static char computerSymbol;
+    static Random random = new Random();
 
     /**
-     * Entry point of the program. It initializes the board and prints
-     * the empty grid on the console.
+     * Entry point of the program. It initializes the board, prints
+     * the empty grid, performs the toss, and displays the result.
      */
     public static void main(String[] args) {
         initializeBoard();
         printBoard();
+        tossAndAssignSymbols();
+        displayTossResult();
     }
 
     /**
@@ -43,5 +50,38 @@ public class TicTacToe {
             System.out.println();
             System.out.println("-------------");
         }
+    }
+
+    /**
+     * Uses random logic to decide the first player and assigns symbols
+     * based on the toss outcome. This method initializes the game state.
+     */
+    static void tossAndAssignSymbols() {
+        int tossResult = random.nextInt(2);
+
+        if (tossResult == 0) {
+            isHumanTurn = true;
+            humanSymbol = 'X';
+            computerSymbol = 'O';
+        } else {
+            isHumanTurn = false;
+            humanSymbol = 'O';
+            computerSymbol = 'X';
+        }
+    }
+
+    /**
+     * Displays the toss result, indicating who plays first and which
+     * symbol is assigned to each player.
+     */
+    static void displayTossResult() {
+        if (isHumanTurn) {
+            System.out.println("Human starts first.");
+        } else {
+            System.out.println("Computer starts first.");
+        }
+
+        System.out.println("Human symbol: " + humanSymbol);
+        System.out.println("Computer symbol: " + computerSymbol);
     }
 }
