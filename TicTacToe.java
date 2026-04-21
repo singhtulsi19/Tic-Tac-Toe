@@ -19,7 +19,7 @@ public class TicTacToe {
      * Entry point of the program. It initializes the board, prints
      * the empty grid, performs the toss, displays the result,
      * reads a slot value from the user, and converts that slot into
-     * board row and column indices.
+     * board row and column indices. It then validates the move.
      */
     public static void main(String[] args) {
         initializeBoard();
@@ -27,9 +27,12 @@ public class TicTacToe {
         tossAndAssignSymbols();
         displayTossResult();
         int slot = getUserSlot();
+        int row = getRowFromSlot(slot);
+        int col = getColFromSlot(slot);
         System.out.println("Slot entered: " + slot);
-        System.out.println("Row: " + getRowFromSlot(slot));
-        System.out.println("Column: " + getColFromSlot(slot));
+        System.out.println("Row: " + row);
+        System.out.println("Column: " + col);
+        System.out.println("Valid move: " + isValidMove(row, col));
     }
 
     /**
@@ -120,5 +123,17 @@ public class TicTacToe {
      */
     static int getColFromSlot(int slot) {
         return (slot - 1) % 3;
+    }
+
+    /**
+     * Checks if the given row and column are within bounds
+     * and if the target cell is empty.
+     * Input: Row, Column
+     * Output: true if valid, false otherwise.
+     */
+    static boolean isValidMove(int row, int col) {
+        return row >= 0 && row < 3
+                && col >= 0 && col < 3
+                && board[row][col] == '-';
     }
 }
