@@ -3,8 +3,8 @@ import java.util.Scanner;
 
 /**
  * TicTacToe
- * UC2 initializes and displays an empty Tic-Tac-Toe board, then performs
- * a random toss to decide who starts and assigns symbols (X and O).
+ * UC6 initializes the board, prepares player turns, reads a move,
+ * validates it, and places the symbol on the board.
  */
 public class TicTacToe {
 
@@ -19,7 +19,8 @@ public class TicTacToe {
      * Entry point of the program. It initializes the board, prints
      * the empty grid, performs the toss, displays the result,
      * reads a slot value from the user, and converts that slot into
-     * board row and column indices. It then validates the move.
+     * board row and column indices. It then validates the move
+     * and places the symbol on the board.
      */
     public static void main(String[] args) {
         initializeBoard();
@@ -33,6 +34,12 @@ public class TicTacToe {
         System.out.println("Row: " + row);
         System.out.println("Column: " + col);
         System.out.println("Valid move: " + isValidMove(row, col));
+
+        if (isValidMove(row, col)) {
+            placeMove(row, col, humanSymbol);
+            System.out.println("Board after placing move:");
+            printBoard();
+        }
     }
 
     /**
@@ -135,5 +142,15 @@ public class TicTacToe {
         return row >= 0 && row < 3
                 && col >= 0 && col < 3
                 && board[row][col] == '-';
+    }
+
+    /**
+     * Updates the board by placing the given symbol at
+     * the specified row and column.
+     * Input: Row, Column, Symbol
+     * Hint: Assume the move is already validated.
+     */
+    static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
     }
 }
