@@ -3,8 +3,8 @@ import java.util.Scanner;
 
 /**
  * TicTacToe
- * UC8 controls the continuous game loop and alternates
- * turns until the game ends.
+ * UC9 checks whether a player has won by examining
+ * rows, columns, and diagonals.
  */
 public class TicTacToe {
 
@@ -199,17 +199,32 @@ public class TicTacToe {
     }
 
     /**
-     * Checks all winning patterns for the given symbol.
+     * Checks all possible winning patterns for the given symbol.
+     * Input: Player symbol
+     * Output: true if win detected.
      */
     static boolean hasWon(char symbol) {
-        return (board[0][0] == symbol && board[0][1] == symbol && board[0][2] == symbol)
-                || (board[1][0] == symbol && board[1][1] == symbol && board[1][2] == symbol)
-                || (board[2][0] == symbol && board[2][1] == symbol && board[2][2] == symbol)
-                || (board[0][0] == symbol && board[1][0] == symbol && board[2][0] == symbol)
-                || (board[0][1] == symbol && board[1][1] == symbol && board[2][1] == symbol)
-                || (board[0][2] == symbol && board[1][2] == symbol && board[2][2] == symbol)
-                || (board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol)
-                || (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol);
+        for (int row = 0; row < 3; row++) {
+            if (board[row][0] == symbol && board[row][1] == symbol && board[row][2] == symbol) {
+                return true;
+            }
+        }
+
+        for (int col = 0; col < 3; col++) {
+            if (board[0][col] == symbol && board[1][col] == symbol && board[2][col] == symbol) {
+                return true;
+            }
+        }
+
+        if (board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) {
+            return true;
+        }
+
+        if (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol) {
+            return true;
+        }
+
+        return false;
     }
 
     /**
