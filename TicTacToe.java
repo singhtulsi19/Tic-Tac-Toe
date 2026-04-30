@@ -3,13 +3,14 @@ import java.util.Scanner;
 
 /**
  * TicTacToe
- * UC7 extends the game by allowing the computer to make
- * a random valid move after the human move.
+ * UC8 controls the continuous game loop and alternates
+ * turns until the game ends.
  */
 public class TicTacToe {
 
     static char[][] board = new char[3][3];
     static boolean isHumanTurn;
+    static boolean gameOver;
     static char humanSymbol;
     static char computerSymbol;
     static Random random = new Random();
@@ -19,31 +20,34 @@ public class TicTacToe {
      * Entry point of the program. It initializes the board, prints
      * the empty grid, performs the toss, displays the result,
      * reads a slot value from the user, and converts that slot into
-     * board row and column indices. It then validates the move,
-     * places the human symbol, and triggers a random computer move.
+     * the continuous game loop until a win or draw is detected.
      */
     public static void main(String[] args) {
         initializeBoard();
-        printBoard();
         tossAndAssignSymbols();
         displayTossResult();
-        int slot = getUserSlot();
-        int row = getRowFromSlot(slot);
-        int col = getColFromSlot(slot);
-        System.out.println("Slot entered: " + slot);
-        System.out.println("Row: " + row);
-        System.out.println("Column: " + col);
-        System.out.println("Valid move: " + isValidMove(row, col));
-
-        if (isValidMove(row, col)) {
-            placeMove(row, col, humanSymbol);
-            System.out.println("Board after placing move:");
-            printBoard();
-        }
-
-        computerMove();
-        System.out.println("Board after computer move:");
         printBoard();
+
+        while (!gameOver) {
+            if (isHumanTurn) {
+                humanMove();
+            } else {
+                computerMove();
+            }
+
+            printBoard();
+
+            char currentSymbol = isHumanTurn ? humanSymbol : computerSymbol;
+            if (hasWon(currentSymbol)) {
+                System.out.println((isHumanTurn ? "Human" : "Computer") + " wins!");
+                gameOver = true;
+            } else if (isDraw()) {
+                System.out.println("The game is a draw.");
+                gameOver = true;
+            } else {
+                isHumanTurn = !isHumanTurn;
+            }
+        }
     }
 
     /**
@@ -119,6 +123,24 @@ public class TicTacToe {
     }
 
     /**
+     * Repeatedly asks the human player for a valid move and places it.
+     */
+    static void humanMove() {
+        while (true) {
+            int slot = getUserSlot();
+            int row = getRowFromSlot(slot);
+            int col = getColFromSlot(slot);
+
+            if (isValidMove(row, col)) {
+                placeMove(row, col, humanSymbol);
+                break;
+            }
+
+            System.out.println("Invalid move. Try again.");
+        }
+    }
+
+    /**
      * Converts slot number into row index using zero-based indexing.
      * Input: Slot number (1-9)
      * Output: Row index (0-2)
@@ -174,5 +196,34 @@ public class TicTacToe {
                 break;
             }
         }
+    }
+
+    /**
+     * Checks all winning patterns for the given symbol.
+     */
+    static boolean hasWon(char symbol) {
+        return (board[0][0] == symbol && board[0][1] == symbol && board[0][2] == symbol)
+                || (board[1][0] == symbol && board[1][1] == symbol && board[1][2] == symbol)
+                || (board[2][0] == symbol && board[2][1] == symbol && board[2][2] == symbol)
+                || (board[0][0] == symbol && board[1][0] == symbol && board[2][0] == symbol)
+                || (board[0][1] == symbol && board[1][1] == symbol && board[2][1] == symbol)
+                || (board[0][2] == symbol && board[1][2] == symbol && board[2][2] == symbol)
+                || (board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol)
+                || (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol);
+    }
+
+    /**
+     * Checks whether the board has any empty cells left.
+     */
+    static boolean isDraw() {
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                if (board[row][col] == '-') {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 }
