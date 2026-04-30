@@ -3,8 +3,8 @@ import java.util.Scanner;
 
 /**
  * TicTacToe
- * UC6 initializes the board, prepares player turns, reads a move,
- * validates it, and places the symbol on the board.
+ * UC7 extends the game by allowing the computer to make
+ * a random valid move after the human move.
  */
 public class TicTacToe {
 
@@ -19,8 +19,8 @@ public class TicTacToe {
      * Entry point of the program. It initializes the board, prints
      * the empty grid, performs the toss, displays the result,
      * reads a slot value from the user, and converts that slot into
-     * board row and column indices. It then validates the move
-     * and places the symbol on the board.
+     * board row and column indices. It then validates the move,
+     * places the human symbol, and triggers a random computer move.
      */
     public static void main(String[] args) {
         initializeBoard();
@@ -40,6 +40,10 @@ public class TicTacToe {
             System.out.println("Board after placing move:");
             printBoard();
         }
+
+        computerMove();
+        System.out.println("Board after computer move:");
+        printBoard();
     }
 
     /**
@@ -152,5 +156,23 @@ public class TicTacToe {
      */
     static void placeMove(int row, int col, char symbol) {
         board[row][col] = symbol;
+    }
+
+    /**
+     * Generates random slot values until a valid move is found,
+     * then places the computer symbol on the board.
+     */
+    static void computerMove() {
+        while (true) {
+            int slot = random.nextInt(9) + 1;
+            int row = getRowFromSlot(slot);
+            int col = getColFromSlot(slot);
+
+            if (isValidMove(row, col)) {
+                placeMove(row, col, computerSymbol);
+                System.out.println("Computer chose slot: " + slot);
+                break;
+            }
+        }
     }
 }
